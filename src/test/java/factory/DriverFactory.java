@@ -21,7 +21,7 @@ public class DriverFactory {
     }
 
     public static WebDriver initializeDriver() {
-//        WebDriver driver;
+        WebDriver driver;
         String browser = System.getProperty("browser", String.valueOf(Browser.CHROME));
 
         switch (Browser.valueOf(browser.toUpperCase())) {

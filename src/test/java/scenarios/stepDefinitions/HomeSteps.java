@@ -5,7 +5,9 @@ import io.cucumber.java.Scenario;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
+import org.testng.Assert;
 import pages.CartPage;
+import pages.CheckoutPage;
 import pages.HomePage;
 import utilities.ConfigLoader;
 import utilities.CredsLoader;
@@ -16,6 +18,7 @@ public class HomeSteps {
 
     private final HomePage homePage;
     private final CartPage cartPage;
+    private final CheckoutPage checkoutPage;
     CredsLoader credsLoader;
     ConfigLoader configLoader;
     Scenario scenario;
@@ -24,6 +27,7 @@ public class HomeSteps {
 
         homePage = context.homePage;
         cartPage = context.cartPage;
+        checkoutPage = context.checkoutPage;
         this.credsLoader = context.credsLoader;
         this.configLoader = context.configLoader;
         this.scenario = context.scenario;
@@ -106,6 +110,39 @@ public class HomeSteps {
 
         Thread.sleep(2000);
         homePage.scrollToElement(cartPage.pincodeBox);
+    }
+
+    // HomePage Banner
+    @When("user selects a product from the PLP")
+    public void user_selects_a_product_from_the_plp() {
+
+        homePage.waitForOverlayToDisappear();
+        boolean result = checkoutPage.clickProductByIndex(checkoutPage.productList, 2);
+        if (!result) {
+            Assert.fail("Could not click product at index 2 from PLP");
+        } else {
+            scenario.log("Product clicked successfully at index 2");
+        }
+    }
+    @Given("user clicks the home page banner")
+    public void user_clicks_the_home_page_banner() {
+
+        homePage.clickOnHeroBanner();
+    }
+    @When("user clicks the banner")
+    public void user_clicks_the_banner() {
+
+        homePage.clickOnBanner();
+    }
+    @Given("user clicks the home page banner2")
+    public void user_clicks_the_home_page_banner2() {
+
+        homePage.clickOnHeroBanner2();
+    }
+    @When("user close the pop up window")
+    public void user_close_the_pop_up_window() {
+
+        homePage.closePopUp();
     }
 
 }

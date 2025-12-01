@@ -13,6 +13,9 @@ public class HomePage extends BasePage{
     private final JavascriptExecutor js = (JavascriptExecutor) driver;
 
     // ---------- Locators ----------
+    private final By heroBanner = By.xpath("(//img[@alt=\"hero_banner\"])[14]");
+    private final By heroBanner2 = By.xpath("(//img[@alt=\"hero_banner\"])[13]");
+    public final By bannerHero = By.xpath("(//img[@alt=\"hero_banner\"])[2]");
     public final By men = By.xpath("(//a[@href=\"/category/men\"])[1]");
     public final By women = By.xpath("(//a[@href=\"/category/women\"])[1]");
     public final By kids = By.xpath("(//a[@href=\"/category/kids\"])[1]");
@@ -36,6 +39,7 @@ public class HomePage extends BasePage{
     private final By aboutTheBrand = By.xpath("//button[contains(text(), 'About The Brand')]");
     private final By ratingAndReview = By.xpath("//button[contains(text(), 'RATINGS & REVIEWS')]");
     private final By checkDelivery = By.xpath("//div[contains(text(), 'Check Delivery')]");
+    private final By closePopUp = By.xpath("//img[@alt=\"cross\"]");
 
 
     public HomePage(WebDriver driver) {
@@ -43,6 +47,31 @@ public class HomePage extends BasePage{
     }
 
     // ---------- Common Actions ----------
+    public void clickOnHeroBanner() {
+        waitForOverlayToDisappear();
+        clickOnElement(heroBanner);
+    }
+
+    public void clickOnHeroBanner2() {
+        waitForOverlayToDisappear();
+        clickOnElement(heroBanner2);
+    }
+
+    public boolean clickOnBanner() {
+        try {
+            waitForOverlayToDisappear();
+            wait.until(ExpectedConditions.elementToBeClickable(bannerHero));
+            clickOnElement(bannerHero);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public void closePopUp() {
+        waitForOverlayToDisappear();
+        clickOnElement(closePopUp);
+    }
     public void moveToCategory(By locator) {
         moveToElement(locator);
     }

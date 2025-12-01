@@ -45,7 +45,7 @@ public class CartPageSteps {
     public void system_should_display_the_following_components_on_the_cart_page(DataTable dataTable) {
 
         List<String> expectedSections = dataTable.asList();
-       boolean result = cartPage.validateCartComponentsByText(expectedSections);
+        boolean result = cartPage.validateCartComponentsByText(expectedSections);
         Assert.assertTrue(result, "Some expected components are missing on the cart page!");
     }
 
