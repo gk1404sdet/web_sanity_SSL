@@ -48,17 +48,6 @@ public class CheckoutSteps {
 
         homePage.clickOnSubCategory(homePage.shorts);
     }
-    @When("user selects a product from the PLP")
-    public void user_selects_a_product_from_the_plp() {
-
-        checkoutPage.waitForOverlayToDisappear();
-        boolean result = checkoutPage.clickProductByIndex(checkoutPage.productList, 2);
-        if (!result) {
-            Assert.fail("Could not click product at index 2 from PLP");
-        } else {
-            scenario.log("Product clicked successfully at index 2");
-        }
-    }
     @When("user validates that all Product Detail section components are displayed")
     public void user_validates_that_all_product_detail_section_components_are_displayed(DataTable dataTable) {
 

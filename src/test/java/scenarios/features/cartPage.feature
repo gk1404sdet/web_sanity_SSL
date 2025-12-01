@@ -10,6 +10,23 @@ Feature: Verify the Cart Page Functionality
     And user clicks on the Verify OTP button
     Then system should display the appropriate login status
 
+  @smoke @sanity @TC005
+  Scenario: Adding the Product to cart
+    Given user clicks the home page banner
+    And user clicks the banner
+    When user selects a product from the PLP
+    And user is navigated to the Product Detail Page
+    And user selects a size if available
+    And user clicks on Add to Bag and View Bag
+    And user close the pop up window
+    And user navigates back to the Home Page
+    Then user clicks the home page banner2
+    And user selects a product from the PLP
+    And user is navigated to the Product Detail Page
+    And user selects a size if available
+    And user clicks on Add to Bag and View Bag
+    And user navigates back to the Home Page
+
   @sanity @TC031
   Scenario: Verify CRUD on the Address page
     Given user clicks on the Men category
